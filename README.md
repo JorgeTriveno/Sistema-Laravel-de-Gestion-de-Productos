@@ -131,3 +131,6 @@ php artisan serve
 Ingeniero de Sistemas | Desarrollo Web Backend  
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jorgeluistriveno/)
 
+---
+
+> *"El mejor código es el que funciona, está protegido y es fácil de mantener."* 🚀
