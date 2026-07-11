@@ -1,37 +1,133 @@
-# Sistema de Gestión de Inventario con Autenticación
+# 🛒 Sistema de Gestión de Inventario
 
-Este proyecto consiste en una aplicación web desarrollada bajo el framework Laravel 12 y PHP 8.2+. Implementa un módulo completo de control de inventario (CRUD) acoplado a un sistema de autenticación seguro provisto por la biblioteca oficial Laravel Breeze.
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP_8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Breeze](https://img.shields.io/badge/Laravel_Breeze-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 
-## Características del Sistema
+> Aplicación web desarrollada con **Laravel 12** y **PHP 8.2+** que implementa un módulo completo de control de inventario (CRUD) con autenticación segura mediante **Laravel Breeze**.
 
-- **Módulo de Autenticación:** Incorpora interfaces y lógica de backend para el registro de nuevos usuarios, inicio de sesión, recuperación de credenciales y gestión del perfil de cuenta a través de componentes Blade y Tailwind CSS.
+---
 
-- **Operaciones CRUD:** Permite realizar el control total sobre la entidad de productos mediante las operaciones de creación (Create), lectura (Read), actualización (Update) y eliminación (Delete).
+## ✨ Características del Sistema
 
-- **Seguridad y Middleware:** Todas las rutas asociadas al módulo de productos se encuentran protegidas mediante el middleware de autenticación (`auth`). Esto restringe el acceso al catálogo exclusivamente a usuarios que hayan iniciado sesión en la plataforma.
+### 🔐 Autenticación Completa
+- Registro e inicio de sesión de usuarios
+- Recuperación de credenciales
+- Gestión de perfil de cuenta
+- Componentes **Blade** + **Tailwind CSS**
 
-- **Validación y Feedback:** El sistema cuenta con mecanismos estrictos de validación en el servidor para los datos de entrada de los formularios. Asimismo, implementa una sección centralizada en el diseño para desplegar alertas de éxito ante transacciones correctas o listas de errores en caso de fallos de validación.
+### 📦 Operaciones CRUD de Productos
+- ➕ **Create** — Registro de nuevos productos
+- 📋 **Read** — Listado y consulta del catálogo
+- ✏️ **Update** — Edición de información existente
+- 🗑️ **Delete** — Eliminación de registros
 
-- **Motor de Base de Datos Eficiente:** Se migró el almacenamiento local hacia el motor nativo **SQLite**, permitiendo que la base de datos completa resida dentro del propio proyecto en un archivo independiente (`database.sqlite`), optimizando el rendimiento y agilizando el despliegue local sin dependencias externas pesadas.
+### 🛡️ Seguridad y Middleware
+Todas las rutas del módulo de productos están protegidas con el middleware `auth`, restringiendo el acceso exclusivamente a usuarios autenticados.
 
-## Requisitos del Entorno
+### ✅ Validación y Feedback
+- Validación estricta en el servidor para todos los formularios
+- Alertas de éxito para transacciones correctas
+- Listado centralizado de errores en caso de fallos de validación
 
-Para el correcto despliegue e infraestructura del proyecto local, se requiere contar con el siguiente software instalado:
+### 🗄️ Motor de Base de Datos
+Almacenamiento mediante **SQLite** nativo — la base de datos completa reside dentro del propio proyecto como un archivo independiente (`database.sqlite`), sin dependencias externas pesadas.
 
-- PHP (Versión mínima 8.2)
-- Composer (Gestor de dependencias de PHP)
-- Node.js junto con NPM (Gestor de paquetes de Node)
-- Driver de SQLite (Habilitado de manera nativa en la instalación global de PHP)
+---
 
-## Instrucciones de Instalación y Despliegue
+## 🗂️ Estructura del Proyecto
 
-Siga detenidamente los siguientes pasos para configurar el entorno de desarrollo local desde cero:
+```
+inventario-laravel/
+├── 📁 app/
+│   ├── Http/Controllers/
+│   │   └── ProductoController.php   # Lógica CRUD
+│   └── Models/
+│       └── Producto.php             # Modelo Eloquent
+├── 📁 database/
+│   ├── migrations/                  # Migraciones de tablas
+│   └── database.sqlite              # Base de datos SQLite
+├── 📁 resources/views/
+│   ├── layouts/app.blade.php        # Layout base
+│   └── productos/                   # Vistas CRUD
+├── 📁 routes/
+│   └── web.php                      # Rutas protegidas con auth
+└── 📄 .env                          # Configuración del entorno
+```
 
-### 1. Preparación del Directorio
-Descargue o clone los archivos de la aplicación dentro de la carpeta local de su preferencia en el sistema operativo.
+---
 
-### 2. Instalación de Dependencias de Backend
-Abra una interfaz de línea de comandos en la raíz del proyecto y ejecute el siguiente comando para descargar los paquetes de PHP requeridos:
+## ⚙️ Requisitos del Entorno
 
+| Herramienta | Versión mínima |
+|-------------|---------------|
+| 🐘 PHP | 8.2+ |
+| 🎼 Composer | Latest |
+| 🟢 Node.js + NPM | LTS |
+| 🗄️ SQLite Driver | Nativo en PHP |
+
+---
+
+## 🚀 Instalación y Despliegue
+
+### 1️⃣ Clonar el repositorio
+```bash
+git clone https://github.com/jorgeluistriveno/nombre-del-repo.git
+cd nombre-del-repo
+```
+
+### 2️⃣ Instalar dependencias de PHP
 ```bash
 composer install
+```
+
+### 3️⃣ Instalar dependencias de Node
+```bash
+npm install
+```
+
+### 4️⃣ Configurar el entorno
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+### 5️⃣ Ejecutar migraciones
+```bash
+php artisan migrate
+```
+
+### 6️⃣ Compilar assets frontend
+```bash
+npm run dev
+```
+
+### 7️⃣ Iniciar el servidor local
+```bash
+php artisan serve
+```
+
+> 🌐 Accede a la aplicación en: `http://127.0.0.1:8000`
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+- **Laravel 12** — Framework PHP backend
+- **Laravel Breeze** — Autenticación lista para producción
+- **PHP 8.2+** — Lenguaje de servidor
+- **SQLite** — Motor de base de datos embebido
+- **Blade** — Motor de plantillas de Laravel
+- **Tailwind CSS** — Framework de estilos utilitarios
+- **Eloquent ORM** — Manejo de base de datos
+
+---
+
+## 👨‍💻 Autor
+
+**Jorge Luis Triveño Cabrera**  
+Ingeniero de Sistemas | Desarrollo Web Backend  
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jorgeluistriveno/)
+
